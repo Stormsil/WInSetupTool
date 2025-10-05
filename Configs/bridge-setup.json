@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "name": "Bridge Network Setup",
+  "description": "Автоматическая настройка сетевого моста и проверка интернет-соединения",
+  "settings": {
+    "auto_start": true,
+    "minimize_on_start": true,
+    "continue_on_error": false,
+    "create_restore_point": false,
+    "installer_base_path": ".\\",
+    "log_path": ".\\Logs"
+  },
+  "action_groups": [
+    {
+      "id": "network_setup",
+      "name": "Настройка сети",
+      "description": "Запуск BridgeSetup.exe и проверка интернет-соединения",
+      "enabled": true,
+      "order": 1,
+      "tasks": [
+        {
+          "type": "run_console_app",
+          "id": "run_bridge_setup",
+          "name": "Запуск BridgeSetup.exe",
+          "enabled": true,
+          "timeout": 300,
+          "parameters": {
+            "name": "BridgeSetup",
+            "executable_path": "BridgeSetup.exe",
+            "arguments": ""
+          },
+          "validation": {
+            "type": "internet_connection",
+            "parameters": {
+              "timeout_seconds": 60,
+              "retry_interval_ms": 2000,
+              "test_host": "8.8.8.8"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

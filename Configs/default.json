@@ -1,0 +1,298 @@
+{
+  "version": "1.0",
+  "name": "Test Configuration - Safe Demo",
+  "description": "\u0411\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u0430\u044F \u0442\u0435\u0441\u0442\u043E\u0432\u0430\u044F \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044F \u0434\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u0440\u0430\u0431\u043E\u0442\u043E\u0441\u043F\u043E\u0441\u043E\u0431\u043D\u043E\u0441\u0442\u0438",
+  "settings": {
+    "auto_start": false,
+    "minimize_on_start": false,
+    "continue_on_error": true,
+    "create_restore_point": false,
+    "installer_base_path": ".\\Installers",
+    "log_path": ".\\Logs"
+  },
+  "action_groups": [
+    {
+      "id": "test_applications",
+      "name": "\u0422\u0435\u0441\u0442: \u0417\u0430\u043F\u0443\u0441\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0439",
+      "description": "\u0411\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0439 \u0437\u0430\u043F\u0443\u0441\u043A \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u044B\u0445 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0439 Windows",
+      "enabled": true,
+      "order": 1,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "open_notepad",
+          "name": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0411\u043B\u043E\u043A\u043D\u043E\u0442",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Process notepad.exe",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "open_calc",
+          "name": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Process calc.exe",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "open_mspaint",
+          "name": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Paint",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Process mspaint.exe",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_system_info",
+      "name": "\u0422\u0435\u0441\u0442: \u0421\u0438\u0441\u0442\u0435\u043C\u043D\u0430\u044F \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F",
+      "description": "\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435 \u0431\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u043D\u043E\u0439 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438",
+      "enabled": true,
+      "order": 2,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "get_computer_name",
+          "name": "\u041F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0438\u043C\u044F \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430",
+          "enabled": true,
+          "parameters": {
+            "script": "$env:COMPUTERNAME | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "get_username",
+          "name": "\u041F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0438\u043C\u044F \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F",
+          "enabled": true,
+          "parameters": {
+            "script": "$env:USERNAME | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "get_os_version",
+          "name": "\u041F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0432\u0435\u0440\u0441\u0438\u044E \u041E\u0421",
+          "enabled": true,
+          "parameters": {
+            "script": "(Get-CimInstance Win32_OperatingSystem).Caption | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "get_disk_space",
+          "name": "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u043C\u0435\u0441\u0442\u043E \u043D\u0430 \u0434\u0438\u0441\u043A\u0435 C:",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-PSDrive C | Select-Object Used,Free | Format-List | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_registry_read",
+      "name": "\u0422\u0435\u0441\u0442: \u0427\u0442\u0435\u043D\u0438\u0435 \u0440\u0435\u0435\u0441\u0442\u0440\u0430",
+      "description": "\u0411\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u043E\u0435 \u0447\u0442\u0435\u043D\u0438\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0439 \u0438\u0437 \u0440\u0435\u0435\u0441\u0442\u0440\u0430 (\u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439)",
+      "enabled": true,
+      "order": 3,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "read_windows_version",
+          "name": "\u041F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0432\u0435\u0440\u0441\u0438\u044E Windows \u0438\u0437 \u0440\u0435\u0435\u0441\u0442\u0440\u0430",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-ItemProperty -Path \u0027HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\u0027 -Name ProductName | Select-Object -ExpandProperty ProductName | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "read_current_build",
+          "name": "\u041F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043D\u043E\u043C\u0435\u0440 \u0441\u0431\u043E\u0440\u043A\u0438 Windows",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-ItemProperty -Path \u0027HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\u0027 -Name CurrentBuild | Select-Object -ExpandProperty CurrentBuild | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "check_file_extensions_setting",
+          "name": "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0443 \u043F\u043E\u043A\u0430\u0437\u0430 \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0439 \u0444\u0430\u0439\u043B\u043E\u0432",
+          "enabled": true,
+          "parameters": {
+            "script": "$val = Get-ItemProperty -Path \u0027HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\u0027 -Name HideFileExt -ErrorAction SilentlyContinue; if ($val) { \u0027HideFileExt = \u0027 \u002B $val.HideFileExt } else { \u0027\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u043E\u0027 } | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_file_operations",
+      "name": "\u0422\u0435\u0441\u0442: \u0424\u0430\u0439\u043B\u043E\u0432\u044B\u0435 \u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438",
+      "description": "\u0411\u0435\u0437\u043E\u043F\u0430\u0441\u043D\u044B\u0435 \u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438 \u0441 \u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u0432 TEMP \u0434\u0438\u0440\u0435\u043A\u0442\u043E\u0440\u0438\u0438",
+      "enabled": true,
+      "order": 4,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "create_test_file",
+          "name": "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP \u0027WinSetupTool_Test.txt\u0027; \u0027Test file created at \u0027 \u002B (Get-Date) | Out-File -FilePath $testFile; \u0027\u0424\u0430\u0439\u043B \u0441\u043E\u0437\u0434\u0430\u043D: \u0027 \u002B $testFile | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "read_test_file",
+          "name": "\u041F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP \u0027WinSetupTool_Test.txt\u0027; if (Test-Path $testFile) { Get-Content $testFile | Out-Host } else { \u0027\u0424\u0430\u0439\u043B \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0027 | Out-Host }",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "list_temp_files",
+          "name": "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0444\u0430\u0439\u043B\u044B \u0432 TEMP (\u043F\u0435\u0440\u0432\u044B\u0435 5)",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-ChildItem $env:TEMP | Select-Object -First 5 | Format-Table Name, Length | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "delete_test_file",
+          "name": "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP \u0027WinSetupTool_Test.txt\u0027; if (Test-Path $testFile) { Remove-Item $testFile; \u0027\u0424\u0430\u0439\u043B \u0443\u0434\u0430\u043B\u0435\u043D\u0027 | Out-Host } else { \u0027\u0424\u0430\u0439\u043B \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0027 | Out-Host }",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_timing",
+      "name": "\u0422\u0435\u0441\u0442: \u0417\u0430\u0434\u0435\u0440\u0436\u043A\u0438 \u0438 \u0442\u0430\u0439\u043C\u0435\u0440\u044B",
+      "description": "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0437\u0430\u0434\u0430\u0447 \u0441 \u0437\u0430\u0434\u0435\u0440\u0436\u043A\u0430\u043C\u0438",
+      "enabled": true,
+      "order": 5,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "wait_1_sec",
+          "name": "\u0417\u0430\u0434\u0435\u0440\u0436\u043A\u0430 1 \u0441\u0435\u043A\u0443\u043D\u0434\u0430",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Sleep -Seconds 1; \u0027\u041F\u0440\u043E\u0448\u043B\u0430 1 \u0441\u0435\u043A\u0443\u043D\u0434\u0430\u0027 | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "wait_2_sec",
+          "name": "\u0417\u0430\u0434\u0435\u0440\u0436\u043A\u0430 2 \u0441\u0435\u043A\u0443\u043D\u0434\u044B",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Sleep -Seconds 2; \u0027\u041F\u0440\u043E\u0448\u043B\u043E 2 \u0441\u0435\u043A\u0443\u043D\u0434\u044B\u0027 | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "show_current_time",
+          "name": "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0442\u0435\u043A\u0443\u0449\u0435\u0435 \u0432\u0440\u0435\u043C\u044F",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-Date -Format \u0027yyyy-MM-dd HH:mm:ss\u0027 | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_error_handling",
+      "name": "\u0422\u0435\u0441\u0442: \u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043E\u0448\u0438\u0431\u043E\u043A",
+      "description": "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u044B\u0445 \u0438 \u043D\u0435\u0443\u0441\u043F\u0435\u0448\u043D\u044B\u0445 \u0437\u0430\u0434\u0430\u0447",
+      "enabled": true,
+      "order": 6,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "success_task",
+          "name": "\u0423\u0441\u043F\u0435\u0448\u043D\u0430\u044F \u0437\u0430\u0434\u0430\u0447\u0430",
+          "enabled": true,
+          "parameters": {
+            "script": "\u0027\u042D\u0442\u0430 \u0437\u0430\u0434\u0430\u0447\u0430 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u043E!\u0027 | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "intentional_error",
+          "name": "\u0417\u0430\u0434\u0430\u0447\u0430 \u0441 \u043D\u0430\u043C\u0435\u0440\u0435\u043D\u043D\u043E\u0439 \u043E\u0448\u0438\u0431\u043A\u043E\u0439",
+          "enabled": false,
+          "parameters": {
+            "script": "Get-Item \u0027C:\\NonExistentFile123456.txt\u0027 -ErrorAction Stop",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "recovery_task",
+          "name": "\u0417\u0430\u0434\u0430\u0447\u0430 \u043F\u043E\u0441\u043B\u0435 \u043E\u0448\u0438\u0431\u043A\u0438 (\u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 continue_on_error)",
+          "enabled": true,
+          "parameters": {
+            "script": "\u0027\u042D\u0442\u0430 \u0437\u0430\u0434\u0430\u0447\u0430 \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u043B\u0430\u0441\u044C \u0434\u0430\u0436\u0435 \u043F\u043E\u0441\u043B\u0435 \u043E\u0448\u0438\u0431\u043A\u0438 \u0432\u044B\u0448\u0435!\u0027 | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_final",
+      "name": "\u0422\u0435\u0441\u0442: \u0424\u0438\u043D\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F",
+      "description": "\u0424\u0438\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u043E\u0447\u043D\u044B\u0435 \u0437\u0430\u0434\u0430\u0447\u0438",
+      "enabled": true,
+      "order": 99,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "summary",
+          "name": "\u0412\u044B\u0432\u0435\u0441\u0442\u0438 \u0438\u0442\u043E\u0433\u043E\u0432\u0443\u044E \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E",
+          "enabled": true,
+          "parameters": {
+            "script": "\u0027===== \u0422\u0415\u0421\u0422 \u0417\u0410\u0412\u0415\u0420\u0428\u0415\u041D =====\u0027 | Out-Host; \u0027\u041A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440: \u0027 \u002B $env:COMPUTERNAME | Out-Host; \u0027\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C: \u0027 \u002B $env:USERNAME | Out-Host; \u0027\u0412\u0440\u0435\u043C\u044F: \u0027 \u002B (Get-Date -Format \u0027yyyy-MM-dd HH:mm:ss\u0027) | Out-Host; \u0027=========================\u0027 | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "cleanup",
+          "name": "\u041E\u0447\u0438\u0441\u0442\u043A\u0430 \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0445 \u0444\u0430\u0439\u043B\u043E\u0432",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP \u0027WinSetupTool_Test.txt\u0027; if (Test-Path $testFile) { Remove-Item $testFile -Force; \u0027\u0422\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0444\u0430\u0439\u043B \u0443\u0434\u0430\u043B\u0435\u043D\u0027 | Out-Host } else { \u0027\u041D\u0435\u0442 \u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0445 \u0444\u0430\u0439\u043B\u043E\u0432 \u0434\u043B\u044F \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u044F\u0027 | Out-Host }",
+            "requires_admin": false
+          }
+        }
+      ]
+    }
+  ]
+}

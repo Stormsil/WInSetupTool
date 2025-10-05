@@ -1,0 +1,298 @@
+{
+  "version": "1.0",
+  "name": "Test Configuration - Safe Demo",
+  "description": "Безопасная тестовая конфигурация для проверки работоспособности",
+  "settings": {
+    "auto_start": false,
+    "minimize_on_start": false,
+    "continue_on_error": true,
+    "create_restore_point": false,
+    "installer_base_path": ".\\Installers",
+    "log_path": ".\\Logs"
+  },
+  "action_groups": [
+    {
+      "id": "test_applications",
+      "name": "Тест: Запуск приложений",
+      "description": "Безопасный запуск стандартных приложений Windows",
+      "enabled": true,
+      "order": 1,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "open_notepad",
+          "name": "Открыть Блокнот",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Process notepad.exe",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "open_calc",
+          "name": "Открыть Калькулятор",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Process calc.exe",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "open_mspaint",
+          "name": "Открыть Paint",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Process mspaint.exe",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_system_info",
+      "name": "Тест: Системная информация",
+      "description": "Получение безопасной системной информации",
+      "enabled": true,
+      "order": 2,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "get_computer_name",
+          "name": "Получить имя компьютера",
+          "enabled": true,
+          "parameters": {
+            "script": "$env:COMPUTERNAME | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "get_username",
+          "name": "Получить имя пользователя",
+          "enabled": true,
+          "parameters": {
+            "script": "$env:USERNAME | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "get_os_version",
+          "name": "Получить версию ОС",
+          "enabled": true,
+          "parameters": {
+            "script": "(Get-WmiObject Win32_OperatingSystem).Caption | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "get_disk_space",
+          "name": "Проверить место на диске C:",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-PSDrive C | Select-Object Used,Free | Format-List | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_registry_read",
+      "name": "Тест: Чтение реестра",
+      "description": "Безопасное чтение значений из реестра (без изменений)",
+      "enabled": true,
+      "order": 3,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "read_windows_version",
+          "name": "Прочитать версию Windows из реестра",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -Name ProductName | Select-Object -ExpandProperty ProductName | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "read_current_build",
+          "name": "Прочитать номер сборки Windows",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -Name CurrentBuild | Select-Object -ExpandProperty CurrentBuild | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "check_file_extensions_setting",
+          "name": "Проверить настройку показа расширений файлов",
+          "enabled": true,
+          "parameters": {
+            "script": "$val = Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name HideFileExt -ErrorAction SilentlyContinue; if ($val) { 'HideFileExt = ' + $val.HideFileExt } else { 'Значение не найдено' } | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_file_operations",
+      "name": "Тест: Файловые операции",
+      "description": "Безопасные операции с файлами в TEMP директории",
+      "enabled": true,
+      "order": 4,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "create_test_file",
+          "name": "Создать тестовый файл",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP 'WinSetupTool_Test.txt'; 'Test file created at ' + (Get-Date) | Out-File -FilePath $testFile; 'Файл создан: ' + $testFile | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "read_test_file",
+          "name": "Прочитать тестовый файл",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP 'WinSetupTool_Test.txt'; if (Test-Path $testFile) { Get-Content $testFile | Out-Host } else { 'Файл не найден' | Out-Host }",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "list_temp_files",
+          "name": "Показать файлы в TEMP (первые 5)",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-ChildItem $env:TEMP | Select-Object -First 5 | Format-Table Name, Length | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "delete_test_file",
+          "name": "Удалить тестовый файл",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP 'WinSetupTool_Test.txt'; if (Test-Path $testFile) { Remove-Item $testFile; 'Файл удален' | Out-Host } else { 'Файл не найден' | Out-Host }",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_timing",
+      "name": "Тест: Задержки и таймеры",
+      "description": "Проверка выполнения задач с задержками",
+      "enabled": true,
+      "order": 5,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "wait_1_sec",
+          "name": "Задержка 1 секунда",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Sleep -Seconds 1; 'Прошла 1 секунда' | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "wait_2_sec",
+          "name": "Задержка 2 секунды",
+          "enabled": true,
+          "parameters": {
+            "script": "Start-Sleep -Seconds 2; 'Прошло 2 секунды' | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "show_current_time",
+          "name": "Показать текущее время",
+          "enabled": true,
+          "parameters": {
+            "script": "Get-Date -Format 'yyyy-MM-dd HH:mm:ss' | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_error_handling",
+      "name": "Тест: Обработка ошибок",
+      "description": "Проверка обработки успешных и неуспешных задач",
+      "enabled": true,
+      "order": 6,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "success_task",
+          "name": "Успешная задача",
+          "enabled": true,
+          "parameters": {
+            "script": "'Эта задача выполнена успешно!' | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "intentional_error",
+          "name": "Задача с намеренной ошибкой",
+          "enabled": false,
+          "parameters": {
+            "script": "Get-Item 'C:\\NonExistentFile123456.txt' -ErrorAction Stop",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "recovery_task",
+          "name": "Задача после ошибки (проверка continue_on_error)",
+          "enabled": true,
+          "parameters": {
+            "script": "'Эта задача выполнилась даже после ошибки выше!' | Out-Host",
+            "requires_admin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_final",
+      "name": "Тест: Финализация",
+      "description": "Финальные проверочные задачи",
+      "enabled": true,
+      "order": 99,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "summary",
+          "name": "Вывести итоговую информацию",
+          "enabled": true,
+          "parameters": {
+            "script": "'===== ТЕСТ ЗАВЕРШЕН =====' | Out-Host; 'Компьютер: ' + $env:COMPUTERNAME | Out-Host; 'Пользователь: ' + $env:USERNAME | Out-Host; 'Время: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') | Out-Host; '=========================' | Out-Host",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "cleanup",
+          "name": "Очистка тестовых файлов",
+          "enabled": true,
+          "parameters": {
+            "script": "$testFile = Join-Path $env:TEMP 'WinSetupTool_Test.txt'; if (Test-Path $testFile) { Remove-Item $testFile -Force; 'Тестовый файл удален' | Out-Host } else { 'Нет тестовых файлов для удаления' | Out-Host }",
+            "requires_admin": false
+          }
+        }
+      ]
+    }
+  ]
+}

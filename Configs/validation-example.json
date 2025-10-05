@@ -1,0 +1,129 @@
+{
+  "version": "1.0",
+  "name": "Validation Example Configuration",
+  "description": "Примеры использования валидации задач",
+  "settings": {
+    "auto_start": false,
+    "minimize_on_start": false,
+    "continue_on_error": false,
+    "create_restore_point": false,
+    "installer_base_path": ".\\Installers",
+    "log_path": ".\\Logs"
+  },
+  "action_groups": [
+    {
+      "id": "validation_examples",
+      "name": "Примеры валидации",
+      "description": "Различные типы валидации результатов",
+      "enabled": true,
+      "order": 1,
+      "tasks": [
+        {
+          "type": "powershell",
+          "id": "file_validation",
+          "name": "Создать файл с валидацией",
+          "enabled": true,
+          "timeout": 30,
+          "validation": {
+            "type": "file_exists",
+            "target": "%TEMP%\\test_validation.txt",
+            "retry_count": 3,
+            "retry_delay": 1000
+          },
+          "parameters": {
+            "script": "$path = \"$env:TEMP\\test_validation.txt\"; 'Test content' | Out-File -FilePath $path; Write-Host \"File created: $path\"",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "registry_validation",
+          "name": "Проверка значения реестра",
+          "enabled": true,
+          "timeout": 30,
+          "validation": {
+            "type": "registry_value",
+            "target": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProductName",
+            "retry_count": 0
+          },
+          "parameters": {
+            "script": "Write-Host 'Checking Windows version...'",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "exit_code_validation",
+          "name": "Проверка exit code",
+          "enabled": true,
+          "timeout": 30,
+          "validation": {
+            "type": "exit_code",
+            "expected_value": "0"
+          },
+          "parameters": {
+            "script": "exit 0",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "file_content_validation",
+          "name": "Проверка содержимого файла",
+          "enabled": true,
+          "timeout": 30,
+          "validation": {
+            "type": "file_content",
+            "target": "%TEMP%\\test_validation.txt",
+            "expected_value": "Test content",
+            "retry_count": 2,
+            "retry_delay": 500
+          },
+          "parameters": {
+            "script": "Write-Host 'File content check task'",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "program_validation",
+          "name": "Проверка установленной программы",
+          "enabled": true,
+          "timeout": 60,
+          "validation": {
+            "type": "program_installed",
+            "target": "Microsoft Edge",
+            "retry_count": 5,
+            "retry_delay": 2000
+          },
+          "parameters": {
+            "script": "Write-Host 'Checking if Microsoft Edge is installed...'",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "no_validation",
+          "name": "Задача без валидации",
+          "enabled": true,
+          "timeout": 30,
+          "parameters": {
+            "script": "Write-Host 'This task has no validation - will succeed if no errors occur'",
+            "requires_admin": false
+          }
+        },
+        {
+          "type": "powershell",
+          "id": "timeout_example",
+          "name": "Пример таймаута (2 сек)",
+          "enabled": false,
+          "timeout": 2,
+          "parameters": {
+            "script": "Start-Sleep -Seconds 5; Write-Host 'This should timeout'",
+            "requires_admin": false
+          }
+        }
+      ]
+    }
+  ]
+}
